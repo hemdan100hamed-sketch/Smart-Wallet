@@ -43,3 +43,11 @@
 - Android versionCode: `42`
 - Initial source is a clean copy of the preserved 3.10 baseline. No unverified 3.11 receipt-redesign changes are included in this starting point.
 - Build and Android 14 installation testing are pending. Do not call this release successful until the APK is installed and tested on the user's phone.
+
+## Version 4.4 — Daily and monthly transfer totals
+- Working branch: `feature/smart-wallet-v4.4-transfer-totals`
+- Starting point: Version 4.3 branch `feature/smart-wallet-v4.3-navigation-history` at commit `db0d0ca442e97ebc60561b860d5ba6f3cf3d8015`.
+- Remove the balance inquiry service from Vodafone Cash and e& Cash home screens.
+- Show each wallet's total manually confirmed transfers for today and for the current month, calculated from its existing local transfer records.
+- Existing transfer records and other app behavior are preserved; no provider balance is queried.
+- Build and device testing pending.
