@@ -10,8 +10,8 @@ android {
         applicationId 'com.smartwallet.app'
         minSdk 23
         targetSdk 34
-        versionCode 44
-        versionName '4.3'
+        versionCode 45
+        versionName '4.4'
     }
 
     compileOptions {
