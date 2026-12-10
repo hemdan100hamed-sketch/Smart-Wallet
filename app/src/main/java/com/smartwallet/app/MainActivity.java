@@ -127,7 +127,7 @@ public class MainActivity extends Activity {
 
         LinearLayout etisalat = compactCard(page);
         etisalat.setPadding(dp(18), dp(20), dp(18), dp(20));
-        etisalat.setBackground(gradient(Color.rgb(65, 25, 125), Color.rgb(35, 15, 85), 22));
+        etisalat.setBackground(gradient(Color.rgb(22, 163, 74), Color.rgb(14, 116, 54), 22));
         TextView eLogo = label("e&  CASH", 27, Color.WHITE, true);
         eLogo.setGravity(Gravity.CENTER);
         etisalat.addView(eLogo, matchWrap());
@@ -217,7 +217,7 @@ public class MainActivity extends Activity {
         // ترتيب ثابت: جهات الاتصال يسارًا، ثم المفضلة بجوار حقل الإدخال.
         phoneRow.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         phoneRow.setPadding(dp(5), dp(5), dp(5), dp(5));
-        phoneRow.setBackground(inputBorder(FIELD_BORDER));
+        phoneRow.setBackground(inputBorder(RED));
         form.addView(phoneRow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(78)));
 
         Button contacts = button("👤", Color.TRANSPARENT, RED);
@@ -259,7 +259,7 @@ public class MainActivity extends Activity {
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String value = s.toString().trim();
                 boolean valid = value.matches("01[0125][0-9]{8}");
-                phoneRow.setBackground(inputBorder(valid ? GREEN : FIELD_BORDER));
+                phoneRow.setBackground(inputBorder(RED));
                 if (value.isEmpty()) {
                     phoneValidation.setText("أدخل رقمًا مصريًا من 11 رقمًا");
                     phoneValidation.setTextColor(MUTED);
@@ -288,7 +288,7 @@ public class MainActivity extends Activity {
         amountInput.setGravity(Gravity.CENTER_VERTICAL | Gravity.LEFT);
         amountInput.setHint("أدخل المبلغ");
         amountInput.setPadding(dp(12), dp(10), dp(12), dp(10));
-        amountInput.setBackground(inputBorder(FIELD_BORDER));
+        amountInput.setBackground(inputBorder(RED));
         form.addView(amountInput, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(66)));
 
         TextView pinLabel = label("3- الرقم السري للمحفظة", 19, INK, true);
@@ -305,7 +305,7 @@ public class MainActivity extends Activity {
         pinMaskMethod = new AsteriskPasswordTransformationMethod();
         pinInput.setTransformationMethod(pinMaskMethod);
         pinInput.setPadding(dp(12), dp(10), dp(12), dp(10));
-        pinInput.setBackground(inputBorder(FIELD_BORDER));
+        pinInput.setBackground(inputBorder(RED));
         form.addView(pinInput, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(66)));
         pinInput.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -853,7 +853,7 @@ public class MainActivity extends Activity {
         phoneRow.addView(phoneInput, phoneParams);
 
         phoneRow.setPadding(dp(5), dp(5), dp(5), dp(5));
-        phoneRow.setBackground(inputBorder(FIELD_BORDER));
+        phoneRow.setBackground(inputBorder(RED));
 
         TextView validation = label("أدخل رقمًا مصريًا من 11 رقمًا", 16, MUTED, false);
         validation.setPadding(0, dp(9), 0, dp(16));
@@ -889,7 +889,7 @@ public class MainActivity extends Activity {
         amountInput.setHint("");
         amountInput.setInputType(8194);
         amountInput.setPadding(dp(14), dp(16), dp(14), dp(16));
-        amountInput.setBackground(inputBorder(FIELD_BORDER));
+        amountInput.setBackground(inputBorder(RED));
         form.addView(amountInput, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(76)));
 
         TextView note = label("بعد التنفيذ ستفتح شاشة الاتصال بالكود جاهزًا. اضغط اتصال، ثم أكمل خطوات فودافون بنفسك.", 16, MUTED, false);
