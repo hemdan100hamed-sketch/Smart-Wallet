@@ -141,7 +141,7 @@ public class MainActivity extends Activity {
         offline.setGravity(Gravity.CENTER);
         offline.setPadding(0, dp(22), 0, dp(8));
         page.addView(offline);
-        TextView version = label("SMART WALLET  •  4.3", 12, MUTED, true);
+        TextView version = label("SMART WALLET  •  4.4", 12, MUTED, true);
         version.setGravity(Gravity.CENTER);
         page.addView(version);
         setContentView(redFrame(page));
@@ -157,7 +157,7 @@ public class MainActivity extends Activity {
         TextView section = label("خدمات فودافون كاش", 22, NAVY, true);
         section.setPadding(dp(2), dp(14), 0, dp(10));
         page.addView(section);
-        addService(page, "الاستعلام عن الرصيد", "اعرف رصيد محفظتك بسهولة", "◉", ROYAL_BLUE, v -> openUssd("*9*13#"));
+        addWalletTransferSummary(page, "Vodafone Cash");
         addService(page, "تحويل الأموال", "حوّل الأموال إلى رقم محمول أو جهة اتصال", "⇄", TEAL, v -> showTransfer());
         addService(page, "سجل العمليات", "عرض التحويلات المحفوظة وإدارتها", "▤", GREEN, v -> {
             recordsReturnScreen = "vodafone_home";
@@ -178,7 +178,7 @@ public class MainActivity extends Activity {
         TextView section = label("خدمات e& كاش", 23, NAVY, true);
         section.setPadding(0, dp(18), 0, dp(12));
         page.addView(section);
-        addService(page, "الاستعلام عن الرصيد", "استعلم عن رصيد محفظتك", "◉", ROYAL_BLUE, v -> openUssd("*777*4#"));
+        addWalletTransferSummary(page, "e& Cash");
         addService(page, "تحويل الأموال", "إدخال بيانات التحويل ومراجعتها قبل الاتصال", "⇄", TEAL, v -> showEtisalatTransfer());
         addService(page, "سجل العمليات", "عرض التحويلات المحفوظة وإدارتها", "▤", GREEN, v -> {
             recordsReturnScreen = "etisalat_home";
@@ -546,6 +546,48 @@ public class MainActivity extends Activity {
     }
 
 
+    private void addWalletTransferSummary(LinearLayout parent, String walletName) {
+        JSONArray records = readLocalRecords();
+        String today = new java.text.SimpleDateFormat("dd/MM/yyyy", Locale.US).format(new java.util.Date());
+        String month = new java.text.SimpleDateFormat("MM/yyyy", Locale.US).format(new java.util.Date());
+        double dailyTotal = 0.0;
+        double monthlyTotal = 0.0;
+
+        for (int i = 0; i < records.length(); i++) {
+            JSONObject item = records.optJSONObject(i);
+            if (item == null || !walletName.equals(item.optString("wallet", ""))) continue;
+            String recordDate = item.optString("date", "");
+            String amountText = item.optString("amount", "").trim().replace(',', '.');
+            double amount;
+            try {
+                amount = Double.parseDouble(amountText);
+                if (Double.isNaN(amount) || Double.isInfinite(amount)) continue;
+            } catch (NumberFormatException ex) {
+                continue;
+            }
+            if (today.equals(recordDate)) dailyTotal += amount;
+            if (recordDate.endsWith("/" + month)) monthlyTotal += amount;
+        }
+
+        DecimalFormatSymbols symbols = DecimalFormatSymbols.getInstance(Locale.US);
+        DecimalFormat formatter = new DecimalFormat("#,##0.##", symbols);
+        LinearLayout summary = card(parent);
+        summary.setPadding(dp(14), dp(12), dp(14), dp(12));
+        TextView heading = label("إجمالي المبالغ المحوّلة", 19, NAVY, true);
+        heading.setGravity(Gravity.CENTER);
+        heading.setPadding(0, 0, 0, dp(8));
+        summary.addView(heading, matchWrap());
+
+        TextView daily = label("اليوم: " + formatter.format(dailyTotal) + " جنيه", 17, GREEN, true);
+        daily.setGravity(Gravity.CENTER);
+        daily.setPadding(0, dp(4), 0, dp(4));
+        summary.addView(daily, matchWrap());
+
+        TextView monthly = label("هذا الشهر: " + formatter.format(monthlyTotal) + " جنيه", 17, ROYAL_BLUE, true);
+        monthly.setGravity(Gravity.CENTER);
+        monthly.setPadding(0, dp(4), 0, 0);
+        summary.addView(monthly, matchWrap());
+    }
     private JSONArray readLocalRecords() {
         String raw = getSharedPreferences(PREFS, MODE_PRIVATE).getString(RECORDS_KEY, "[]");
         try { return new JSONArray(raw); } catch (Exception ex) { return new JSONArray(); }
